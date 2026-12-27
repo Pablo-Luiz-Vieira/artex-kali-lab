@@ -81,6 +81,19 @@ Se já existe, só atualize:
 git -C /home/kali/ARTEX pull --ff-only
 ```
 
+> **Neste laboratório** o clone em `/home/kali/ARTEX` usa como `origin` o fork
+> <https://github.com/Pablo-Luiz-Vieira/ARTEX> (fork completo do `BaaRai/ARTEX`, no mesmo commit do
+> upstream) e mantém o repositório oficial como `upstream`:
+>
+> ```bash
+> git -C /home/kali/ARTEX remote -v
+> # origin    https://github.com/Pablo-Luiz-Vieira/ARTEX.git
+> # upstream  https://github.com/BaaRai/ARTEX.git
+> ```
+>
+> Para atualizar a partir do upstream oficial:
+> `git -C /home/kali/ARTEX fetch upstream && git -C /home/kali/ARTEX merge upstream/main`.
+
 Confira que está no lugar certo:
 
 ```bash

@@ -57,6 +57,17 @@ hotel/4G, porque tudo sai como conexão de saída).
 
 ### Opção A — NAT + encaminhamento de porta + túnel SSH (recomendada)
 
+> **Já deixamos assim nesta VM:** a regra `ssh,tcp,127.0.0.1,2222,,22` está criada no Adapter 1, o
+> SSH do Kali está ativo e a chave pública do Windows está em `~kali/.ssh/authorized_keys`. Do
+> Windows, o acesso sem senha é:
+>
+> ```powershell
+> ssh -i $env:USERPROFILE\.ssh\artex_vm_ed25519 -p 2222 -L 8787:127.0.0.1:8787 kali@127.0.0.1
+> ```
+>
+> (a chave privada fica em `C:\Users\pablo\.ssh\artex_vm_ed25519`; a senha `kali` continua valendo
+> para `sudo` dentro da VM).
+
 1. Desligue a VM (ou faça com ela desligada para não precisar reiniciar).
 2. VirtualBox → selecione a VM → **Settings → Network → Adapter 1**:
    - **Attached to:** `NAT`
