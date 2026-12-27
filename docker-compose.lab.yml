@@ -1,0 +1,17 @@
+# Laboratório: OWASP Juice Shop na rede de egresso do sandbox.
+#
+# Use SOMENTE junto com o overlay de sandbox:
+#   docker compose -f docker-compose.yml -f docker-compose.sandbox.yml -f docker-compose.lab.yml up -d
+#
+# A rede `egress-net` é definida pelo docker-compose.sandbox.yml. O proxy de
+# egresso de cada tarefa é anexado a ela, então o alvo é alcançável pelo nome
+# `juice-shop` a partir do worker.
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - egress-net
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+# Segredos — nunca versionar
+.env
+.env.*
+!.env.lab.example
+!.env.example
+
+# Dados locais do ARTEX (caso o kit seja copiado para dentro do checkout)
+data/
+keys/
+backups/
+*.log
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

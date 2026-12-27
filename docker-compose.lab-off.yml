@@ -1,0 +1,11 @@
+# Caminho A: Docker Desktop (Windows/macOS) com sandbox desligado.
+#
+# Use junto com o overlay Desktop:
+#   docker compose -f docker-compose.yml -f docker-compose.desktop.yml -f docker-compose.lab-off.yml up -d
+#
+# Isto é um modo degradado: os comandos do agente rodam no container do painel,
+# não em workers isolados. Use apenas contra o Juice Shop local.
+services:
+  artex:
+    environment:
+      ARTEX_SANDBOX: "off"

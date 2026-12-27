@@ -1,0 +1,6 @@
+# Scripts e arquivos de configuração precisam de LF para rodar no Linux.
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.example text eol=lf
+*.md text eol=lf
