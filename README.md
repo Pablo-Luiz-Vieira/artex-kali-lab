@@ -18,7 +18,10 @@ e roteiro de laboratório com o **OWASP Juice Shop** local.
 | `docker-compose.lab.yml` | Sobe o Juice Shop na rede `egress-net` (o worker do sandbox o alcança como `juice-shop:3000`). |
 | `.env.lab.example` | Modelo de `.env` com orçamentos e variáveis do laboratório. |
 | `ROTEIRO-LABORATORIO.md` | Roteiro dos 5 testes + controle negativo, orçamento e como validar achados. |
+| `GUIA-USO-ARTEX.md` | Como acessar o ARTEX pela VM VirtualBox e aprender a usá-lo (missões guiadas, tour da UI, roteiro de estudo). |
 | `docker-compose.lab-off.yml` | Opcional, **só Docker Desktop (Windows/macOS)**: liga `ARTEX_SANDBOX=off`. Não use no Kali. |
+
+Repositório remoto: <https://github.com/Pablo-Luiz-Vieira/artex-kali-lab>
 
 ---
 
@@ -90,11 +93,10 @@ ls docker-compose.yml    # deve existir
 
 ## 3. Baixar este kit e rodar o instalador
 
-Clone este repositório no Kali (troque `<SEU-USUARIO>` pelo seu usuário do GitHub depois de
-publicá-lo — veja a seção 10):
+Clone este repositório no Kali (público, não pede login):
 
 ```bash
-git clone https://github.com/<SEU-USUARIO>/artex-kali-lab.git /home/kali/artex-kali-lab
+git clone https://github.com/Pablo-Luiz-Vieira/artex-kali-lab.git /home/kali/artex-kali-lab
 chmod +x /home/kali/artex-kali-lab/instalar-kali.sh
 ```
 
@@ -263,7 +265,9 @@ juice-shop
 > libera egresso.
 
 Os 5 testes (SQLi no login, IDOR no carrinho, `/ftp`, XSS, mass assignment no feedback), o controle
-negativo e os orçamentos estão em [`ROTEIRO-LABORATORIO.md`](ROTEIRO-LABORATORIO.md).
+negativo e os orçamentos estão em [`ROTEIRO-LABORATORIO.md`](ROTEIRO-LABORATORIO.md). Para acessar o
+ARTEX pela VM VirtualBox (túnel SSH / navegador) e seguir um roteiro de estudo progressivo, veja
+[`GUIA-USO-ARTEX.md`](GUIA-USO-ARTEX.md).
 
 ---
 
@@ -351,29 +355,35 @@ docker compose -f docker-compose.yml -f docker-compose.lab.yml logs --tail=80 ar
 
 ---
 
-## 10. Publicar este repositório no GitHub (opcional)
+## 10. Repositório remoto e atualizações
 
-O repositório Git local já está criado e commitado. Para publicar:
+O repositório já está publicado em:
 
-1. No GitHub, crie um repositório **vazio** chamado `artex-kali-lab` (sem README, sem `.gitignore`,
-   sem licença).
-2. No seu Windows, dentro da pasta deste kit:
+**<https://github.com/Pablo-Luiz-Vieira/artex-kali-lab>** (público)
+
+No Kali, clone direto (sem login):
+
+```bash
+git clone https://github.com/Pablo-Luiz-Vieira/artex-kali-lab.git /home/kali/artex-kali-lab
+```
+
+Para atualizar o kit depois de mudanças feitas no Windows:
 
 ```powershell
 cd "C:\Users\pablo\OneDrive\Documentos\Default Project\ARTEX-LAB"
-git remote add origin https://github.com/<SEU-USUARIO>/artex-kali-lab.git
-git branch -M main
-git push -u origin main
+git add -A
+git commit -m "descrição da mudança"
+git push
 ```
 
-3. No Kali, clone e rode o instalador (seção 3).
-
-Se preferir não publicar, copie a pasta para a VM por `scp`/pasta compartilhada e rode o script do
-mesmo jeito:
+E no Kali:
 
 ```bash
-scp -r ARTEX-LAB kali@<IP-DA-VM>:/home/kali/artex-kali-lab
+git -C /home/kali/artex-kali-lab pull --ff-only
 ```
+
+Para deixar o repositório privado, use **Settings → General → Danger Zone → Change visibility**
+no GitHub (depois disso o clone no Kali vai pedir login/token).
 
 ---
 
